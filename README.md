@@ -26,13 +26,13 @@ The project explores the design process from fundamental CMOS concepts to circui
 ## Block Diagram
 
 ```text
-             A3 B3       A2 B2       A1 B1       A0 B0
-               |           |           |           |
-Cin --------> [FA 0] ----> [FA 1] ----> [FA 2] ----> [FA 3]
-               |           |           |           |
-              S0          S1          S2          S3
-                                                       |
-                                                      Cout
+         A0 B0    A1 B1     A2 B2      A3 B3
+          |        |         |         |
+          v        v         v         v
+Cin --> [FA0] --> [FA1] --> [FA2] --> [FA3] --> Cout
+          |         |         |         |
+          v         v         v         v
+         S0        S1        S2        S3
 ```
 
 *Conceptual representation of four cascaded full-adder stages. Carry propagates from the least significant bit to the most significant bit.*
