@@ -70,9 +70,10 @@ The final output consists of four sum bits and one carry-out bit.
 
 *Tools will be updated after confirmation during the internship.*
 
-- Circuit design and simulation tools: To be decided.
-- Layout design tools: To be decided.
-- Documentation: Markdown and GitHub.
+- Simulation: Icarus Verilog
+- Fault simulation: Python
+- Layout design tool: To be decided
+- Documentation: Markdown and GitHub
 
 ## Repository Structure
 
@@ -80,17 +81,13 @@ The final output consists of four sum bits and one carry-out bit.
 4-bit-ripple-carry-adder-vlsi/
 │
 ├── docs/
-│   └── design-flow.md
-│
 ├── theory/
-│   └── ripple-counter.md
-│
+├── rtl/
 ├── schematics/
 ├── simulation/
 ├── delay-analysis/
 ├── layout/
 ├── fault-testing/
-│
 └── README.md
 ```
 
