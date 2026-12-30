@@ -1,119 +1,48 @@
-# 4-Bit Ripple Carry Adder – VLSI Design
+# 4-Bit Ripple Carry Adder
 
-![Project Status](https://img.shields.io/badge/Project-In%20Progress-orange)
-![Domain](https://img.shields.io/badge/Domain-VLSI%20Design-blue)
-![Focus](https://img.shields.io/badge/Focus-CMOS%20Design-green)
+A 4-bit ripple carry adder in Verilog, built from four full adders, with
+exhaustive verification, gate-delay analysis and fault simulation.
+Developed as part of a VLSI design internship.
 
-## Overview
-
-This project focuses on the design and implementation of a **4-Bit Ripple Carry Adder (RCA)** as part of a VLSI Design Internship.
-
-A Ripple Carry Adder is a digital combinational circuit that performs binary addition using multiple full-adder stages connected in series. The carry output of each stage is passed to the next stage.
-
-The project explores the design process from fundamental CMOS concepts to circuit simulation, delay analysis, physical layout and fault testing.
-
-## Project Objectives
-
-- Understand the working principle of half adders and full adders.
-- Study CMOS-based digital circuit implementation.
-- Design a 1-bit full-adder circuit.
-- Develop a 4-bit Ripple Carry Adder using four full-adder stages.
-- Simulate and verify circuit functionality.
-- Study carry propagation and propagation delay.
-- Explore stick diagrams and physical layout.
-- Perform basic fault-testing analysis.
-
-## Block Diagram
-
-```text
-         A0 B0    A1 B1     A2 B2      A3 B3
-          |        |         |         |
-          v        v         v         v
-Cin --> [FA0] --> [FA1] --> [FA2] --> [FA3] --> Cout
-          |         |         |         |
-          v         v         v         v
-         S0        S1        S2        S3
+```
+Cin --> [FA0] --C1--> [FA1] --C2--> [FA2] --C3--> [FA3] --> Cout
+          |             |             |             |
+          S0            S1            S2            S3
 ```
 
-*Conceptual representation of four cascaded full-adder stages. Carry propagates from the least significant bit to the most significant bit.*
+## Results
+| Check | Result |
+|---|---|
+| Functional test | All 512 input combinations, 0 errors |
+| Worst-case delay (assumed gate delays) | 10 ns |
+| Stuck-at faults (fanout branches not modelled) | 58 of 58 detected with 3 vectors |
 
-## Working Principle
+Delays assume XOR = 2 ns and AND/OR = 1 ns. They are not transistor or
+post-layout delays.
 
-The 4-bit Ripple Carry Adder consists of four full adders.
+## Repository structure
+| Folder | Contents |
+|---|---|
+| `rtl/` | Full adder and 4-bit adder |
+| `simulation/` | Testbenches |
+| `delay-analysis/` | Gate-delay model and results |
+| `fault-testing/` | Python stuck-at fault simulator |
+| `theory/`, `schematics/`, `docs/` | Notes and design flow |
+| `layout/` | Planned, not started |
 
-For each stage:
-
-**Sum equation:**
-
-`S = A XOR B XOR Cin`
-
-**Carry equation:**
-
-`Cout = (A AND B) OR (Cin AND (A XOR B))`
-
-The carry output from one full-adder stage becomes the carry input of the next stage.
-
-The final output consists of four sum bits and one carry-out bit.
-
-## Project Development Flow
-
-1. Study of IC technology and MOS fundamentals.
-2. CMOS circuit design and layout fundamentals.
-3. Full-adder and gate-level circuit design.
-4. 1-bit full-adder schematic and simulation.
-5. 4-bit Ripple Carry Adder implementation.
-6. Functional verification and delay analysis.
-7. Stick diagram and physical layout.
-8. Fault testing and final documentation.
-
-## Tools and Technologies
-
-*Tools will be updated after confirmation during the internship.*
-
-- Simulation: Icarus Verilog
-- Fault simulation: Python
-- Layout design tool: To be decided
-- Documentation: Markdown and GitHub
-
-## Repository Structure
-
-```text
-4-bit-ripple-carry-adder-vlsi/
-│
-├── docs/
-├── theory/
-├── rtl/
-├── schematics/
-├── simulation/
-├── delay-analysis/
-├── layout/
-├── fault-testing/
-└── README.md
+## Quick start
+```bash
+git clone https://github.com/sachinC6/4-bit-ripple-carry-adder-vlsi.git
+cd 4-bit-ripple-carry-adder-vlsi
+iverilog -g2012 -o rca.vvp rtl/*.v simulation/tb_ripple_carry_adder_4bit.v
+vvp rca.vvp
+iverilog -g2012 -o delay.vvp delay-analysis/rca4_gate_delay.v
+vvp delay.vvp
+python3 fault-testing/fault_sim.py
 ```
 
-## Expected Outcomes
-
-- Functional 1-bit full-adder design.
-- 4-bit Ripple Carry Adder circuit.
-- Verified simulation results.
-- Propagation-delay observations.
-- Stick diagram and physical layout.
-- Fault-testing documentation.
-
-## Project Status
-
-**Currently in progress.**
-
-Implementation details, circuit diagrams, simulation waveforms, layout images and test results will be added as the project progresses.
+## Next steps
+Stick diagrams, full-adder layout, DRC and post-layout delay comparison.
 
 ## Author
-
-**Sachin Chandra**
-
-Electronics Engineering Student | VLSI & Digital Design Enthusiast
-
-GitHub: [@sachinC6](https://github.com/sachinC6)
-
----
-
-*This repository documents my learning and implementation journey in VLSI Design.*
+Sachin Chandra ([sachinC6](https://github.com/sachinC6))
